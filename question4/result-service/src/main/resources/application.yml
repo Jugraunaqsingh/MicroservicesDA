@@ -1,0 +1,29 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: result-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,bulkheads,metrics
+  endpoint:
+    health:
+      show-details: always
+
+resilience4j:
+  bulkhead:
+    instances:
+      resultService:
+        maxConcurrentCalls: 10
+        maxWaitDuration: 2s
+  thread-pool-bulkhead:
+    instances:
+      resultService:
+        maxThreadPoolSize: 5
+        coreThreadPoolSize: 3
+        queueCapacity: 20
+        keepAliveDuration: 20ms

@@ -1,0 +1,44 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: order-query-service
+  
+  data:
+    mongodb:
+      database: orderquerydb
+
+# Embedded MongoDB Configuration
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 4.4.18
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+# Resilience4j Configuration
+resilience4j:
+  bulkhead:
+    instances:
+      orderQuery:
+        max-concurrent-calls: 15
+        max-wait-duration: 1s
+    configs:
+      default:
+        max-concurrent-calls: 10
+        max-wait-duration: 500ms
+
+logging:
+  level:
+    com.order: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.data.mongodb: DEBUG
